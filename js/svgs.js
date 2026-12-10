@@ -1013,5 +1013,378 @@ const SVGS = {
     <text x="724" y="551" font-size="9" fill="#475569">审核</text>
     <text x="724" y="581" font-size="9" fill="#475569">日期</text>
     <text x="724" y="611" font-size="9" fill="#475569">页次</text>
+  </svg>`,
+
+  /* ===== 尺寸公差三种形式对比 ===== */
+  'tolerance-types': `
+  <svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="720" height="420" fill="#fff"/>
+    <text x="360" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">图纸上三种公差写法（尺寸公差）</text>
+
+    <!-- 卡片1 对称公差 -->
+    <g>
+      <rect x="24" y="54" width="212" height="160" rx="12" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"/>
+      <text x="130" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#7c3aed">① 对称公差 ±</text>
+      <text x="130" y="124" text-anchor="middle" font-size="22" font-weight="700" fill="#1e293b" font-family="Times New Roman,serif">0.81±0.08</text>
+      <line x1="60" y1="146" x2="200" y2="146" stroke="#c4b5fd"/>
+      <text x="130" y="170" text-anchor="middle" font-size="12" fill="#475569">上偏差 +0.08　下偏差 −0.08</text>
+      <text x="130" y="192" text-anchor="middle" font-size="12" fill="#475569">范围 0.73 ~ 0.89</text>
+    </g>
+    <!-- 卡片2 不对称公差 -->
+    <g>
+      <rect x="254" y="54" width="212" height="160" rx="12" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+      <text x="360" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">② 不对称公差 +/−</text>
+      <text x="360" y="120" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b" font-family="Times New Roman,serif">⌀22.45</text>
+      <text x="360" y="142" text-anchor="middle" font-size="14" fill="#1e293b" font-family="Times New Roman,serif">+0.25 / −0.15</text>
+      <line x1="290" y1="156" x2="430" y2="156" stroke="#fca5a5"/>
+      <text x="360" y="178" text-anchor="middle" font-size="12" fill="#475569">范围 22.30 ~ 22.70</text>
+      <text x="360" y="198" text-anchor="middle" font-size="11" fill="#dc2626">上下偏差符号别看反！</text>
+    </g>
+    <!-- 卡片3 参考尺寸 -->
+    <g>
+      <rect x="484" y="54" width="212" height="160" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+      <text x="590" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">③ 参考尺寸 ( )</text>
+      <text x="590" y="124" text-anchor="middle" font-size="22" font-weight="700" fill="#1e293b" font-family="Times New Roman,serif">(74.32)</text>
+      <line x1="520" y1="146" x2="660" y2="146" stroke="#5eead4"/>
+      <text x="590" y="170" text-anchor="middle" font-size="12" fill="#475569">仅供参考，不作判定</text>
+      <text x="590" y="192" text-anchor="middle" font-size="12" fill="#475569">见括号 = 不用检验</text>
+    </g>
+
+    <!-- 通用公差表 -->
+    <text x="24" y="252" font-size="14" font-weight="700" fill="#1e293b">④ 通用公差表（标题栏内，未单独标公差的尺寸按此判定）</text>
+    <g font-family="Times New Roman,serif">
+      <rect x="24" y="268" width="672" height="76" fill="#f8fafc" stroke="#cbd5e1"/>
+      <line x1="24" y1="300" x2="696" y2="300" stroke="#cbd5e1"/>
+      <line x1="248" y1="268" x2="248" y2="344" stroke="#cbd5e1"/>
+      <line x1="472" y1="268" x2="472" y2="344" stroke="#cbd5e1"/>
+      <text x="136" y="288" text-anchor="middle" font-size="12" fill="#64748b">尺寸位数</text>
+      <text x="360" y="288" text-anchor="middle" font-size="12" fill="#64748b">X （一位小数）</text>
+      <text x="584" y="288" text-anchor="middle" font-size="12" fill="#64748b">.XX（两位小数）</text>
+      <text x="136" y="324" text-anchor="middle" font-size="13" fill="#1e293b">公差</text>
+      <text x="360" y="324" text-anchor="middle" font-size="15" fill="#2563eb" font-weight="700">±0.1</text>
+      <text x="584" y="324" text-anchor="middle" font-size="15" fill="#2563eb" font-weight="700">±0.05</text>
+    </g>
+    <text x="24" y="370" font-size="12" fill="#475569">例：13.74 是两位小数 → 按 ±0.05 判定；若写成 13.7 → 按 ±0.1。角度通常 ±0.5°。</text>
+    <text x="24" y="396" font-size="12" font-weight="700" fill="#dc2626">记忆：位数越多，要求越严。看图纸先看标题栏的公差表！</text>
+  </svg>`,
+
+  /* ===== 形位公差框格图解 ===== */
+  'gdt-frame': `
+  <svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="720" height="400" fill="#fff"/>
+    <text x="360" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">形位公差框格怎么读</text>
+
+    <!-- 框格结构 -->
+    <g>
+      <rect x="60" y="60" width="120" height="52" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <rect x="180" y="60" width="120" height="52" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <rect x="300" y="60" width="80" height="52" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <rect x="380" y="60" width="80" height="52" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <rect x="460" y="60" width="80" height="52" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <text x="120" y="94" text-anchor="middle" font-size="26" fill="#db2777">⌒</text>
+      <text x="240" y="94" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b" font-family="Times New Roman,serif">0.32</text>
+      <text x="340" y="94" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">A</text>
+      <text x="420" y="94" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">B</text>
+      <text x="500" y="94" text-anchor="middle" font-size="16" fill="#94a3b8">…</text>
+      <!-- 标注说明 -->
+      <text x="120" y="136" text-anchor="middle" font-size="11" fill="#db2777">① 特征符号</text>
+      <text x="240" y="136" text-anchor="middle" font-size="11" fill="#475569">② 公差值(带⌀=圆柱带)</text>
+      <text x="380" y="136" text-anchor="middle" font-size="11" fill="#2563eb">③④ 基准</text>
+    </g>
+
+    <!-- 常见符号表 -->
+    <text x="60" y="176" font-size="14" font-weight="700" fill="#1e293b">常见形位公差符号</text>
+    <g font-size="13">
+      <rect x="60" y="190" width="600" height="150" fill="#f8fafc" stroke="#cbd5e1"/>
+      <!-- 行1 -->
+      <text x="80" y="215" font-size="18" fill="#db2777">▱</text><text x="108" y="215" fill="#1e293b">平面度</text><text x="200" y="215" font-size="11" fill="#94a3b8">形状·无基准</text>
+      <text x="290" y="215" font-size="18" fill="#db2777">○</text><text x="318" y="215" fill="#1e293b">圆度</text><text x="390" y="215" font-size="18" fill="#db2777">⌭</text><text x="418" y="215" fill="#1e293b">圆柱度</text>
+      <text x="510" y="215" font-size="18" fill="#db2777">—</text><text x="538" y="215" fill="#1e293b">直线度</text>
+      <!-- 行2 -->
+      <text x="80" y="252" font-size="18" fill="#2563eb">∥</text><text x="108" y="252" fill="#1e293b">平行度</text>
+      <text x="290" y="252" font-size="18" fill="#2563eb">⊥</text><text x="318" y="252" fill="#1e293b">垂直度</text><text x="390" y="252" font-size="11" fill="#94a3b8">方向·需基准</text>
+      <text x="510" y="252" font-size="18" fill="#2563eb">∠</text><text x="538" y="252" fill="#1e293b">倾斜度</text>
+      <!-- 行3 -->
+      <text x="80" y="289" font-size="18" fill="#059669">⌖</text><text x="108" y="289" fill="#1e293b">位置度</text>
+      <text x="290" y="289" font-size="18" fill="#059669">◎</text><text x="318" y="289" fill="#1e293b">同轴度</text><text x="390" y="289" font-size="11" fill="#94a3b8">位置·需基准</text>
+      <text x="510" y="289" font-size="18" fill="#059669">⌗</text><text x="538" y="289" fill="#1e293b">对称度</text>
+      <!-- 行4 -->
+      <text x="80" y="326" font-size="18" fill="#ea580c">↗</text><text x="108" y="326" fill="#1e293b">圆跳动</text>
+      <text x="290" y="326" font-size="18" fill="#ea580c">⌰</text><text x="318" y="326" fill="#1e293b">全跳动</text><text x="390" y="326" font-size="11" fill="#94a3b8">跳动·需基准</text>
+      <text x="510" y="326" font-size="18" fill="#7c3aed">⌒</text><text x="538" y="326" fill="#1e293b">轮廓度</text>
+    </g>
+    <text x="60" y="364" font-size="12" fill="#475569">公差值前带 ⌀ → 圆柱形公差带；不带 → 两平行面之间的区域。</text>
+    <text x="60" y="386" font-size="12" font-weight="700" fill="#dc2626">有没有基准是关键：形状公差不要基准，方向/位置/跳动公差都要基准。</text>
+  </svg>`,
+
+  /* ===== 二次元软件界面：主界面与采点 ===== */
+  'vmm-software-main': `
+  <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="900" height="560" fill="#eef2f7"/>
+    <!-- 标题栏 -->
+    <rect x="0" y="0" width="900" height="34" fill="#1e293b"/>
+    <text x="16" y="23" font-size="13" fill="#fff" font-weight="700">VMM Measure Pro 2.0</text>
+    <text x="760" y="23" font-size="11" fill="#94a3b8">文件　编辑　测量　视图　设置</text>
+    <!-- 工具栏 -->
+    <rect x="0" y="34" width="900" height="46" fill="#f8fafc" stroke="#cbd5e1"/>
+    <g font-size="10" fill="#475569" text-anchor="middle">
+      <rect x="12" y="42" width="58" height="30" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="41" y="62">↖ 选点</text>
+      <rect x="78" y="42" width="58" height="30" rx="5" fill="#dbeafe" stroke="#93c5fd"/><text x="107" y="62">◯ 采圆</text>
+      <rect x="144" y="42" width="58" height="30" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="173" y="62">／ 采线</text>
+      <rect x="210" y="42" width="58" height="30" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="239" y="62">⌒ 采弧</text>
+      <rect x="276" y="42" width="58" height="30" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="305" y="62">⇔ 距离</text>
+      <rect x="342" y="42" width="58" height="30" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="371" y="62">∠ 角度</text>
+      <rect x="408" y="42" width="58" height="30" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="437" y="62">⊕ 坐标</text>
+      <rect x="474" y="42" width="70" height="30" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="509" y="62">3-2-1建系</text>
+      <rect x="552" y="42" width="58" height="30" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="581" y="62">⊞ 阵列</text>
+      <rect x="618" y="42" width="58" height="30" rx="5" fill="#fff" stroke="#cbd5e1"/><text x="647" y="62">⊕ 位置度</text>
+    </g>
+    <!-- 左侧视频窗口 -->
+    <rect x="12" y="92" width="560" height="420" fill="#000" stroke="#334155" stroke-width="2"/>
+    <!-- 工件影像（放大图：一个法兰零件） -->
+    <g transform="translate(292,300)">
+      <circle r="150" fill="#3a4a5a" stroke="#7b8fa3" stroke-width="3"/>
+      <circle r="52" fill="#1a2530" stroke="#8fa3b7" stroke-width="3"/>
+      <circle r="112" fill="none" stroke="#5c7085" stroke-width="2" stroke-dasharray="8 6"/>
+      <!-- 6个均布孔 -->
+      <g fill="#0f1720" stroke="#a0b4c8" stroke-width="2">
+        <circle cx="112" cy="0" r="14"/><circle cx="56" cy="97" r="14"/>
+        <circle cx="-56" cy="97" r="14"/><circle cx="-112" cy="0" r="14"/>
+        <circle cx="-56" cy="-97" r="14"/><circle cx="56" cy="-97" r="14"/>
+      </g>
+      <!-- 采圆点（绿色十字） -->
+      <g stroke="#22c55e" stroke-width="2">
+        <path d="M126 0 h-28 M112 -14 v28"/>
+        <path d="M70 97 h-28 M56 83 v28"/>
+        <path d="M-42 97 h-28 M-56 83 v28"/>
+        <path d="M-98 0 h-28 M-112 -14 v28"/>
+      </g>
+    </g>
+    <!-- 十字线 -->
+    <g stroke="#ef4444" stroke-width="1" opacity="0.8">
+      <line x1="292" y1="100" x2="292" y2="504"/>
+      <line x1="20" y1="300" x2="564" y2="300"/>
+    </g>
+    <circle cx="292" cy="300" r="8" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="24" y="112" font-size="11" fill="#22c55e">● 采圆中… 已取 8 点</text>
+    <text x="24" y="500" font-size="11" fill="#94a3b8">倍率 2.0×　光源：透射+表面　对焦：自动</text>
+    <!-- 右侧数据面板 -->
+    <rect x="586" y="92" width="302" height="420" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="586" y="92" width="302" height="30" fill="#e2e8f0"/>
+    <text x="600" y="112" font-size="12" font-weight="700" fill="#334155">测量元素与结果</text>
+    <g font-size="11" fill="#334155">
+      <rect x="586" y="122" width="302" height="24" fill="#dbeafe"/>
+      <text x="596" y="138">◯ 圆1　直径　⌀22.45　✓合格</text>
+      <text x="596" y="166">◯ 圆2　直径　⌀22.30　✓合格</text>
+      <text x="596" y="190">◯ 圆3　直径　⌀22.51　✓合格</text>
+      <text x="596" y="214">◯ 圆4　直径　⌀22.68　✓合格</text>
+      <text x="596" y="238">⇔ 距离1　42.10　✓合格</text>
+      <text x="596" y="262">⌖ 位置度　⌀0.18　✓合格</text>
+      <text x="596" y="286">∠ 夹角　60.02°　✓合格</text>
+      <text x="596" y="318" fill="#64748b" font-size="10">统计：MAX 22.68 / MIN 22.30</text>
+      <text x="596" y="338" fill="#64748b" font-size="10">AVG 22.46 / 数量 6</text>
+    </g>
+    <!-- 公差判定色块 -->
+    <rect x="596" y="360" width="278" height="60" rx="6" fill="#dcfce7" stroke="#86efac"/>
+    <text x="610" y="382" font-size="12" font-weight="700" fill="#166534">✓ 本件判定：合格 PASS</text>
+    <text x="610" y="404" font-size="11" fill="#166534">全部 7 项测量在公差范围内</text>
+    <!-- 底部状态栏 -->
+    <rect x="0" y="538" width="900" height="22" fill="#1e293b"/>
+    <text x="12" y="553" font-size="10" fill="#94a3b8">工件：KRAKEN SEAL HOLDER　程序：P01BR01452　操作员：—　2026-12-11</text>
+  </svg>`,
+
+  /* ===== 二次元软件界面：3-2-1 建坐标 ===== */
+  'vmm-software-datum': `
+  <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="900" height="520" fill="#eef2f7"/>
+    <rect x="0" y="0" width="900" height="34" fill="#1e293b"/>
+    <text x="16" y="23" font-size="13" fill="#fff" font-weight="700">3-2-1 建立工件坐标系</text>
+    <text x="360" y="23" font-size="12" fill="#94a3b8">面定轴 → 线定向 → 点定原点</text>
+
+    <!-- 三步 -->
+    <g>
+      <!-- 步骤1 -->
+      <rect x="24" y="60" width="270" height="220" rx="10" fill="#fff" stroke="#cbd5e1"/>
+      <rect x="24" y="60" width="270" height="36" rx="10" fill="#2563eb"/>
+      <text x="40" y="84" font-size="13" fill="#fff" font-weight="700">① 采 3 点定平面（Z轴）</text>
+      <g transform="translate(160,200)">
+        <path d="M-90 30 L90 30 L60 -20 L-60 -20 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <circle cx="-60" cy="0" r="5" fill="#22c55e"/><circle cx="0" cy="0" r="5" fill="#22c55e"/><circle cx="60" cy="0" r="5" fill="#22c55e"/>
+        <text x="0" y="60" text-anchor="middle" font-size="11" fill="#475569">在基准大平面上取3点</text>
+      </g>
+      <text x="40" y="262" font-size="11" fill="#475569">确定工件上表面，锁定 Z 方向</text>
+      <!-- 步骤2 -->
+      <rect x="315" y="60" width="270" height="220" rx="10" fill="#fff" stroke="#cbd5e1"/>
+      <rect x="315" y="60" width="270" height="36" rx="10" fill="#7c3aed"/>
+      <text x="331" y="84" font-size="13" fill="#fff" font-weight="700">② 采 2 点定直线（X轴）</text>
+      <g transform="translate(450,200)">
+        <rect x="-90" y="-10" width="180" height="40" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <circle cx="-70" cy="10" r="5" fill="#22c55e"/><circle cx="70" cy="10" r="5" fill="#22c55e"/>
+        <line x1="-100" y1="10" x2="100" y2="10" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="0" y="60" text-anchor="middle" font-size="11" fill="#475569">在长边上取2点定方向</text>
+      </g>
+      <text x="331" y="262" font-size="11" fill="#475569">确定 X 轴方向（基准B边）</text>
+      <!-- 步骤3 -->
+      <rect x="606" y="60" width="270" height="220" rx="10" fill="#fff" stroke="#cbd5e1"/>
+      <rect x="606" y="60" width="270" height="36" rx="10" fill="#0891b2"/>
+      <text x="622" y="84" font-size="13" fill="#fff" font-weight="700">③ 采 1 点定原点（0,0）</text>
+      <g transform="translate(741,200)">
+        <rect x="-80" y="-40" width="160" height="80" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+        <circle cx="-80" cy="40" r="6" fill="#dc2626"/>
+        <text x="-40" y="65" text-anchor="middle" font-size="11" fill="#dc2626">原点(0,0)</text>
+        <path d="M-80 40 L40 40 M-80 40 L-80 -20" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowD)"/>
+        <text x="741" y="112" text-anchor="middle" font-size="10" fill="#475569">在角点取1点作原点</text>
+      </g>
+      <text x="622" y="262" font-size="11" fill="#475569">确定坐标零点（基准C角）</text>
+    </g>
+
+    <!-- 关键提示 -->
+    <rect x="24" y="304" width="852" height="90" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <text x="40" y="330" font-size="14" font-weight="700" fill="#1e293b">为什么图纸基准 A / B / C 对应 3-2-1？</text>
+    <text x="40" y="356" font-size="12" fill="#475569">基准A（大平面）→ 采3点锁Z轴；基准B（长边）→ 采2点定方向；基准C（短边/角点）→ 采1点定原点。</text>
+    <text x="40" y="380" font-size="12" fill="#475569">坐标方向必须与图纸一致，否则孔位 X/Y 会读反。建好坐标后，再测各尺寸，结果与图纸直接对照。</text>
+    <rect x="24" y="410" width="852" height="90" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="40" y="436" font-size="13" font-weight="700" fill="#dc2626">⚠️ 常见错误</text>
+    <text x="40" y="460" font-size="12" fill="#7f1d1d">① 取点太集中 → 方向算不准　② 基准面有毛刺没擦净 → 平面歪　③ 建系后工件被碰动 → 全部尺寸作废</text>
+    <text x="40" y="484" font-size="12" fill="#7f1d1d">④ 采点力度压变形软胶件（本图纸的 LSR 40A）→ 用低倍、轻触、透射光</text>
+    <defs>
+      <marker id="arrowD" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#dc2626"/></marker>
+    </defs>
+  </svg>`,
+
+  /* ===== 二次元软件界面：测量报告 ===== */
+  'vmm-software-report': `
+  <svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="900" height="520" fill="#fff"/>
+    <text x="450" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">测量数据报告（含公差判定）</text>
+    <text x="40" y="62" font-size="12" fill="#64748b">工件：KRAKEN SEAL HOLDER　图号：P01BR01452　程序：自动测量　日期：2026-12-11</text>
+    <g font-size="12">
+      <rect x="40" y="80" width="820" height="34" fill="#1e293b"/>
+      <g fill="#fff" font-weight="700">
+        <text x="56" y="102">序号</text><text x="130" y="102">测量元素</text><text x="290" y="102">图纸要求</text>
+        <text x="470" y="102">实测值</text><text x="620" y="102">偏差</text><text x="740" y="102">判定</text>
+      </g>
+      <!-- 数据行 -->
+      <g fill="#1e293b">
+        <rect x="40" y="114" width="820" height="32" fill="#f8fafc"/>
+        <text x="56" y="135">1</text><text x="130" y="135">⌀孔直径</text><text x="290" y="135">⌀22.45 +0.25/−0.15</text><text x="470" y="135">22.51</text><text x="620" y="135">+0.06</text>
+        <rect x="720" y="120" width="60" height="20" rx="10" fill="#dcfce7"/><text x="736" y="135" fill="#166534" font-weight="700">合格</text>
+
+        <rect x="40" y="146" width="820" height="32" fill="#fff"/>
+        <text x="56" y="167">2</text><text x="130" y="167">总宽</text><text x="290" y="167">74.32（参考）</text><text x="470" y="167">74.30</text><text x="620" y="167">—</text>
+        <rect x="720" y="152" width="60" height="20" rx="10" fill="#e2e8f0"/><text x="736" y="167" fill="#475569">参考</text>
+
+        <rect x="40" y="178" width="820" height="32" fill="#f8fafc"/>
+        <text x="56" y="199">3</text><text x="130" y="199">孔位置度</text><text x="290" y="199">⌀0.25 A B</text><text x="470" y="199">⌀0.18</text><text x="620" y="199">−0.07</text>
+        <rect x="720" y="184" width="60" height="20" rx="10" fill="#dcfce7"/><text x="736" y="199" fill="#166534" font-weight="700">合格</text>
+
+        <rect x="40" y="210" width="820" height="32" fill="#fff"/>
+        <text x="56" y="231">4</text><text x="130" y="231">孔径</text><text x="290" y="231">4X ⌀2.80 +0.05/−0.10</text><text x="470" y="231">2.69</text><text x="620" y="231">−0.11</text>
+        <rect x="720" y="216" width="60" height="20" rx="10" fill="#fee2e2"/><text x="736" y="231" fill="#dc2626" font-weight="700">超差</text>
+
+        <rect x="40" y="242" width="820" height="32" fill="#f8fafc"/>
+        <text x="56" y="263">5</text><text x="130" y="263">平面度</text><text x="290" y="263">0.3</text><text x="470" y="263">0.12</text><text x="620" y="263">−0.18</text>
+        <rect x="720" y="248" width="60" height="20" rx="10" fill="#dcfce7"/><text x="736" y="263" fill="#166534" font-weight="700">合格</text>
+      </g>
+    </g>
+    <!-- 汇总 -->
+    <rect x="40" y="296" width="820" height="80" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="56" y="322" font-size="14" font-weight="700" fill="#dc2626">⚠ 判定结果：不合格（1 项超差）</text>
+    <text x="56" y="346" font-size="12" fill="#7f1d1d">第4项 4X ⌀2.80 实测 2.69，低于下限 2.70（−0.10），超差 0.01mm。</text>
+    <text x="56" y="366" font-size="12" fill="#7f1d1d">处置：通知操作员调整注塑/模具参数，复测合格后方可放行。二次元报告可直接导出留给品质追溯。</text>
+    <text x="40" y="410" font-size="13" font-weight="700" fill="#1e293b">报告要点</text>
+    <text x="40" y="434" font-size="12" fill="#475569">① 每一项都要写"图纸要求 / 实测值 / 偏差 / 判定"，一目了然。</text>
+    <text x="40" y="456" font-size="12" fill="#475569">② 参考尺寸不判定；对称/单边公差要按各自上下限判；超差项标红并给出处置意见。</text>
+    <text x="40" y="480" font-size="12" fill="#0891b2">③ 这就是你用二次元做首件检验、巡检时要交的东西——把测量和图纸要求一一对应。</text>
+  </svg>`,
+
+  /* ===== 真实图纸识读案例：KRAKEN SEAL HOLDER ===== */
+  'real-drawing-kraken': `
+  <svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="900" height="620" fill="#fff"/>
+    <text x="450" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">真实生产图纸识读示例 · KRAKEN SEAL HOLDER（P01BR01452）</text>
+    <text x="450" y="50" text-anchor="middle" font-size="11" fill="#94a3b8">A3图幅 · 第三角投影 · 单位mm · 3D模型为主 · 双材料注塑件（PBT GF15 + LSR 40A油浸硅胶）</text>
+
+    <!-- 主视图：长条形密封支架 -->
+    <g transform="translate(60,90)">
+      <rect x="0" y="40" width="400" height="70" rx="6" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.2"/>
+      <line x1="0" y1="75" x2="400" y2="75" stroke="#94a3b8" stroke-dasharray="10 4 3 4"/>
+      <rect x="30" y="30" width="340" height="14" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.5"/>
+      <!-- 总长16.20 -->
+      <g stroke="#dc2626" stroke-width="0.9" fill="none">
+        <line x1="0" y1="40" x2="0" y2="24"/>
+        <line x1="400" y1="40" x2="400" y2="24"/>
+        <line x1="0" y1="28" x2="400" y2="28" marker-start="url(#arK)" marker-end="url(#arK)"/>
+      </g>
+      <text x="200" y="20" text-anchor="middle" font-size="12" fill="#dc2626" font-family="Times New Roman,serif" font-weight="700">16.20 ±0.11</text>
+      <!-- 厚2.00 测5点 -->
+      <g stroke="#dc2626" stroke-width="0.9" fill="none">
+        <line x1="400" y1="40" x2="430" y2="40"/>
+        <line x1="400" y1="110" x2="430" y2="110"/>
+        <line x1="422" y1="40" x2="422" y2="110" marker-start="url(#arK)" marker-end="url(#arK)"/>
+      </g>
+      <text x="426" y="78" font-size="11" fill="#dc2626" font-family="Times New Roman,serif" font-weight="700" transform="rotate(-90 426 78)">2.00 ±0.08</text>
+      <text x="440" y="130" font-size="9" fill="#dc2626">测≥5点</text>
+      <!-- 面轮廓度 0.32 A B -->
+      <rect x="60" y="130" width="150" height="26" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+      <line x1="115" y1="130" x2="115" y2="156" stroke="#2563eb"/>
+      <text x="88" y="148" text-anchor="middle" font-size="16" fill="#2563eb">⌒</text>
+      <text x="137" y="148" text-anchor="middle" font-size="12" fill="#1e293b" font-family="Times New Roman">0.32</text>
+      <text x="173" y="148" text-anchor="middle" font-size="12" fill="#2563eb" font-weight="700">A</text>
+      <text x="196" y="148" text-anchor="middle" font-size="12" fill="#2563eb" font-weight="700">B</text>
+      <path d="M150 130 L150 90 L120 56" fill="none" stroke="#2563eb" stroke-width="1"/>
+      <circle cx="120" cy="56" r="3" fill="#2563eb"/>
+      <!-- 平面度 0.3 -->
+      <rect x="230" y="130" width="90" height="26" fill="none" stroke="#7c3aed" stroke-width="1.4"/>
+      <line x1="280" y1="130" x2="280" y2="156" stroke="#7c3aed"/>
+      <text x="255" y="148" text-anchor="middle" font-size="15" fill="#7c3aed">▱</text>
+      <text x="305" y="148" text-anchor="middle" font-size="12" fill="#1e293b" font-family="Times New Roman">0.3</text>
+    </g>
+
+    <!-- 端视图：带孔的安装面 -->
+    <g transform="translate(540,90)">
+      <rect x="0" y="20" width="150" height="130" rx="8" fill="#eef2f7" stroke="#1e293b" stroke-width="2.2"/>
+      <!-- 2个大孔 -->
+      <circle cx="45" cy="60" r="22" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="45" cy="60" r="15" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+      <circle cx="105" cy="60" r="22" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="105" cy="60" r="15" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+      <!-- 4个小孔 -->
+      <g fill="#fff" stroke="#1e293b" stroke-width="1.5">
+        <circle cx="40" cy="115" r="8"/><circle cx="75" cy="115" r="8"/><circle cx="110" cy="115" r="8"/>
+      </g>
+      <!-- 2X ⌀22.45 单边公差 引线 -->
+      <path d="M45 38 L20 10" fill="none" stroke="#dc2626" stroke-width="1"/>
+      <text x="-30" y="6" font-size="11" fill="#dc2626" font-family="Times New Roman" font-weight="700">2X ⌀22.45</text>
+      <text x="-30" y="-8" font-size="10" fill="#dc2626" font-family="Times New Roman">+0.25/−0.15</text>
+      <!-- 4X ⌀2.80 -->
+      <path d="M75 123 L75 170" fill="none" stroke="#059669" stroke-width="1"/>
+      <text x="75" y="185" text-anchor="middle" font-size="10" fill="#059669" font-family="Times New Roman" font-weight="700">4X ⌀2.80 +0.05/−0.10</text>
+    </g>
+
+    <!-- 下部：关键标注清单 -->
+    <text x="40" y="360" font-size="14" font-weight="700" fill="#1e293b">这张图纸用到的标注种类（全部可在识别器里查到测量方法）</text>
+    <g font-size="11" fill="#334155">
+      <rect x="40" y="374" width="820" height="210" fill="#f8fafc" stroke="#cbd5e1"/>
+      <!-- 两列 -->
+      <text x="56" y="398" font-family="Times New Roman" font-weight="700" fill="#2563eb">尺寸公差</text>
+      <text x="56" y="420">0.81 ±0.08　0.90 ±0.08　16.20 ±0.11　13.74 ±0.20　— 对称公差</text>
+      <text x="56" y="440">⌀22.45 +0.25/−0.15　4X ⌀2.80 +0.05/−0.10　— 不对称公差</text>
+      <text x="56" y="460">(74.32)　— 参考尺寸（不判定）</text>
+      <text x="56" y="480">标题栏：X ±0.1 / .XX ±0.05 / 角度 ±0.5°　— 通用公差</text>
+
+      <text x="480" y="398" font-family="Times New Roman" font-weight="700" fill="#db2777">形位公差与要素</text>
+      <text x="480" y="420">⌒0.32 A B 面轮廓度　▱0.3 平面度</text>
+      <text x="480" y="440">⌀0.25 A B 位置度　⊥0.25 A 垂直度</text>
+      <text x="480" y="460">基准A/B　DETAIL A 3:1 局部放大　A-A剖视</text>
+      <text x="480" y="480">气泡标号1~10　粗糙度　第三角投影</text>
+
+      <text x="56" y="512" font-weight="700" fill="#ea580c">检测说明</text>
+      <text x="56" y="532">「MEASURE ACROSS AT LEAST 5 POINTS」— 至少测5点，二次元沿要素采8点自动出MAX/MIN/AVG</text>
+      <text x="56" y="560" font-size="10" fill="#64748b">软胶件 LSR 40A 取点要轻：低倍率、透射光、避免压变形。硬塑件 PBT GF15 可正常取点。</text>
+    </g>
+    <defs>
+      <marker id="arK" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#dc2626"/></marker>
+    </defs>
   </svg>`
 };

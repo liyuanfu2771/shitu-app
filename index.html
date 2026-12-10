@@ -43,7 +43,7 @@
       </div>
       <div class="hero">
         <h2>看懂零件图纸，从零开始 🎯</h2>
-        <p>尺寸符号 · 公差配合 · 形位公差 · 螺纹孔标注 · 二次元影像测量 · 真实零件图识读</p>
+        <p>30+尺寸符号 · 公差配合 · 形位公差 · 二次元软件画面 · 📷标注截图识别 · 真实生产图纸识读</p>
         <div class="hero-stat">
           <div><b id="statLessons">0</b>已学课程</div>
           <div><b id="statQuizzes">0</b>完成测验</div>
@@ -111,6 +111,28 @@
       </div>
     </section>
 
+    <!-- 标注识别器页 -->
+    <section class="page" id="page-recognize">
+      <div class="rec-head">
+        <div class="rec-ico">📷</div>
+        <h2>标注识别器</h2>
+        <p>截图纸上的标注，自动识别并告诉你：含义、怎么测、二次元怎么测</p>
+      </div>
+      <div class="rec-upload" id="recUpload" onclick="document.getElementById('recFile').click()">
+        <div class="rec-upload-ic">＋</div>
+        <div><b>点击上传标注截图</b><p>支持截图 / 拍照，也可从相册选择</p></div>
+      </div>
+      <input type="file" id="recFile" accept="image/*" style="display:none" onchange="onRecFile(event)">
+      <div class="rec-preview" id="recPreview" style="display:none">
+        <img id="recImg" alt="标注截图预览">
+        <button class="rec-change" onclick="document.getElementById('recFile').click()">换一张</button>
+      </div>
+      <div id="recResult"></div>
+      <div class="rec-divider">或<b>按名称查找</b>标注</div>
+      <input type="search" id="recSearch" class="rec-search" placeholder="输入关键词，如 位置度、±、沉孔、Ra…" oninput="renderRecBrowse()">
+      <div id="recBrowse"></div>
+    </section>
+
     <!-- 我的页 -->
     <section class="page" id="page-me">
       <div class="me-head">
@@ -134,11 +156,14 @@
   <nav class="tabbar">
     <div class="tab active" data-tab="home" onclick="go('#home')"><span class="ic">🏠</span><span>首页</span></div>
     <div class="tab" data-tab="course" onclick="go('#course')"><span class="ic">📚</span><span>课程</span></div>
+    <div class="tab" data-tab="recognize" onclick="go('#recognize')"><span class="ic">📷</span><span>识别</span></div>
     <div class="tab" data-tab="quiz" onclick="go('#quizhub')"><span class="ic">📝</span><span>测验</span></div>
     <div class="tab" data-tab="me" onclick="go('#me')"><span class="ic">👤</span><span>我的</span></div>
   </nav>
 
   <script src="js/svgs.js"></script>
+  <script src="js/knowledge.js"></script>
+  <script src="js/recognize.js"></script>
   <script src="js/data.js"></script>
   <script src="js/quiz.js"></script>
   <script src="js/app.js"></script>

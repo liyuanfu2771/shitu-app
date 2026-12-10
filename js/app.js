@@ -50,7 +50,7 @@ function parseHash() {
 
 function route() {
   const { page, arg, arg2 } = parseHash();
-  const valid = ['home','course','chapters','article','quiz','result','me','quizhub'];
+  const valid = ['home','course','chapters','article','quiz','result','me','quizhub','recognize'];
   const target = valid.includes(page) ? page : 'home';
 
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -58,11 +58,11 @@ function route() {
 
   // 顶部栏 & 导航状态
   const barTitle = $('barTitle'), barSub = $('barSub'), backBtn = $('backBtn'), barLogo = $('barLogo');
-  const showBack = !['home','course','me','quizhub'].includes(target);
+  const showBack = !['home','course','me','quizhub','recognize'].includes(target);
   backBtn.style.display = showBack ? 'block' : 'none';
   barLogo.style.display = showBack ? 'none' : 'grid';
 
-  const tabMap = { home:'home', course:'course', chapters:'course', article:'course', quiz:'quiz', result:'quiz', quizhub:'quiz', me:'me' };
+  const tabMap = { home:'home', course:'course', chapters:'course', article:'course', quiz:'quiz', result:'quiz', quizhub:'quiz', me:'me', recognize:'recognize' };
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabMap[target]));
 
   switch (target) {
@@ -92,6 +92,9 @@ function route() {
     case 'me':
       barTitle.textContent = '我的学习'; barSub.textContent = '学习进度与成绩记录';
       renderMe(); break;
+    case 'recognize':
+      barTitle.textContent = '标注识别器'; barSub.textContent = '截图识别 · 测量方法 · 二次元测法';
+      renderRecBrowse(); break;
   }
   window.scrollTo(0, 0);
 }
@@ -344,6 +347,129 @@ function renderResult(moduleId) {
     : `<div class="card" style="text-align:center;color:var(--ok);font-size:.9rem">🎉 全部答对，没有错题！</div>`;
 
   $('retryBtn').onclick = () => { quizState = null; go('#quiz/' + moduleId); };
+}
+
+/* ---------- 标注识别器 ---------- */
+function onRecFile(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      $('recImg').src = img.src;
+      $('recPreview').style.display = 'block';
+      $('recUpload').style.display = 'none';
+      $('recResult').innerHTML = '<div class="rec-loading">🔍 正在分析图形特征…</div>';
+      // 让浏览器先渲染 loading
+      setTimeout(() => {
+        try {
+          const res = RECOGNIZER.recognize(img);
+          renderRecResult(res);
+        } catch (err) {
+          $('recResult').innerHTML = '<div class="empty"><div class="ic">😕</div><p>这张图没识别出来，试试按名称查找，或截得更清晰一些。</p></div>';
+        }
+      }, 60);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function renderRecResult(res) {
+  const { candidates, label, detail } = res;
+  if (!candidates.length) {
+    $('recResult').innerHTML = `<div class="rec-noresult">
+      <b>没匹配到明显特征</b>
+      <p>建议：把标注部分截得更大更清晰，或直接用下方"按名称查找"。</p>
+    </div>`;
+    return;
+  }
+  let html = `<div class="rec-detected"><span class="ic">🧠</span><div><b>判断为：${esc(label)}</b><p>${esc(detail)}</p></div></div>`;
+  html += '<div class="rec-hint">这是智能初筛，请点选与截图最相符的一条，查看完整测量方法 ↓</div>';
+  candidates.forEach((c, i) => {
+    const pct = Math.round(c.score);
+    const cat = KB_CATEGORIES.find(x => x.id === c.kb.cat);
+    html += `<div class="rec-candidate" onclick="showKbDetail('${c.kb.id}')">
+      <div class="rec-cand-top">
+        <span class="rec-rank">${i+1}</span>
+        <div style="flex:1">
+          <div class="rec-cand-name">${c.kb.glyph} ${c.kb.name}</div>
+          <div class="rec-cand-code">${esc(c.kb.code)}</div>
+        </div>
+        <span class="rec-match" style="background:${cat?.color||'#64748b'}">${pct}%</span>
+      </div>
+      <div class="rec-cand-read">${esc(c.kb.meaning.slice(0, 46))}…</div>
+    </div>`;
+  });
+  $('recResult').innerHTML = html;
+}
+
+function kbDetailHtml(k) {
+  const cat = KB_CATEGORIES.find(x => x.id === k.cat);
+  return `<div class="kb-detail">
+    <div class="kb-detail-head" style="border-left:4px solid ${cat?.color||'#64748b'}">
+      <div class="kb-glyph" style="color:${cat?.color||'#64748b'}">${k.glyph}</div>
+      <div><h3>${k.name}</h3><div class="kb-code">${esc(k.code)}</div></div>
+    </div>
+    <div class="kb-section"><div class="kb-label">📖 含义</div><div class="kb-text">${k.meaning}</div></div>
+    <div class="kb-section"><div class="kb-label">🗣️ 怎么读</div><div class="kb-text">${k.read}</div></div>
+    <div class="kb-section"><div class="kb-label">📏 通用测量方法</div><div class="kb-text">${k.measure}</div></div>
+    <div class="kb-section vmm"><div class="kb-label">🔬 二次元怎么测</div><div class="kb-text">${k.vmm}</div></div>
+    <button class="btn btn-ghost kb-back" onclick="backToRecResult()">‹ 返回识别结果</button>
+  </div>`;
+}
+
+function showKbDetail(id) {
+  const k = kbById(id);
+  if (!k) return;
+  $('recResult').innerHTML = kbDetailHtml(k);
+  $('recResult').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function backToRecResult() { location.hash = ''; location.hash = '#recognize'; }
+
+function renderRecBrowse() {
+  const kw = ($('recSearch')?.value || '').trim().toLowerCase();
+  let list = KB;
+  if (kw) {
+    list = KB.filter(k => (k.name + k.code + k.meaning + k.glyph + (k.detect||[]).join('')).toLowerCase().includes(kw));
+  }
+  let html = '';
+  if (!kw) {
+    // 无关键词时按分类分组展示全部
+    KB_CATEGORIES.forEach(cat => {
+      const items = KB.filter(k => k.cat === cat.id);
+      html += `<div class="rec-cat-title" style="color:${cat.color}">${cat.name} <span>${cat.desc}</span></div>`;
+      html += '<div class="rec-browse-grid">' + items.map(k =>
+        `<div class="rec-browse-item" onclick="showKbFromBrowse('${k.id}')">
+          <div class="rbi-glyph" style="background:${cat.color}1a;color:${cat.color}">${k.glyph}</div>
+          <div class="rbi-name">${k.name}</div>
+          <div class="rbi-code">${esc(k.code)}</div>
+        </div>`).join('') + '</div>';
+    });
+  } else {
+    if (!list.length) {
+      html = `<div class="empty"><div class="ic">🔍</div><p>没找到"${esc(kw)}"相关标注<br>试试"位置度""公差""沉孔""Ra""基准"</p></div>`;
+    } else {
+      html = `<div class="rec-hint">找到 ${list.length} 条标注</div><div class="rec-browse-grid">` + list.map(k => {
+        const cat = KB_CATEGORIES.find(x => x.id === k.cat);
+        return `<div class="rec-browse-item" onclick="showKbFromBrowse('${k.id}')">
+          <div class="rbi-glyph" style="background:${cat?.color}1a;color:${cat?.color}">${k.glyph}</div>
+          <div class="rbi-name">${k.name}</div>
+          <div class="rbi-code">${esc(k.code)}</div>
+        </div>`;
+      }).join('') + '</div>';
+    }
+  }
+  $('recBrowse').innerHTML = html;
+}
+
+function showKbFromBrowse(id) {
+  const k = kbById(id);
+  if (!k) return;
+  $('recResult').innerHTML = kbDetailHtml(k);
+  $('recResult').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
 /* ---------- 我的 ---------- */
