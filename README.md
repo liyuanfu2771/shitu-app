@@ -24,6 +24,16 @@ python3 -m http.server 8080
 
 > PWA 的「安装」和 Service Worker 需要 HTTPS（localhost 除外），部署到 GitHub Pages 后即可正常使用。
 
+## 安卓 APK 下载（原生安装包）
+
+不想用网页版？可直接下载已签名的安卓安装包，装完完全离线使用：
+
+- **下载直链**（手机浏览器打开即可下载）：<https://github.com/liyuanfu2771/shitu-app/releases/download/v1.1/shitu-app-v1.1.apk>
+- **Release 页面**：<https://github.com/liyuanfu2771/shitu-app/releases/tag/v1.1>
+- 版本 v1.1 · 包名 `com.shitu.baodian` · Android 6.0+ · 4.6 MB
+
+安装：下载后点击 APK → 允许「未知来源」安装 → 完成。若提示「应用未安装」，先卸载旧版再装。
+
 ## 部署到 GitHub Pages
 
 1. 用本仓库创建一个 GitHub 仓库（建议名 `shitu-app`），设为 **Public**。
