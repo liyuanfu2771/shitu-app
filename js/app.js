@@ -200,9 +200,11 @@ function renderBlock(b) {
       const icons = { tip:'💡', warn:'⚠️', key:'🔑' };
       return `<div class="note ${b.kind}"><span class="ic">${icons[b.kind] || '💡'}</span><div>${b.text}</div></div>`;
     }
-    case 'svg': return `<figure class="figure">${SVGS[b.name] || ''}<figcaption>${b.caption || ''}</figcaption></figure>`;
+    case 'svg': return `<figure class="figure${b.wide ? ' wide' : ''}">${SVGS[b.name] || ''}<figcaption>${b.caption || ''}</figcaption></figure>`;
     case 'table': return `<div class="table-wrap"><table><thead><tr>${b.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'symbols': return `<div class="sym-grid">${b.items.map(s => `<div class="sym-cell"><div class="glyph">${s.glyph}</div><div class="name">${s.name}</div><div class="desc">${s.desc}</div></div>`).join('')}</div>`;
+    case 'symgroup': return `<div class="sym-group-title">${b.title}</div><div class="sym-grid">${b.items.map(s => `<div class="sym-cell"><div class="glyph">${s.glyph}</div><div class="name">${s.name}</div><div class="desc">${s.desc}</div></div>`).join('')}</div>`;
+    case 'card': return `<div class="note-card"><span class="code">${b.code}</span><div class="read">读作：${b.read}</div>${b.text ? `<div style="margin-top:6px">${b.text}</div>` : ''}</div>`;
     case 'steps': return `<div class="steps">${b.items.map((s, i) => `<div class="step"><div class="n">${i+1}</div><div class="body"><b>${s.title}</b><p>${s.text}</p></div></div>`).join('')}</div>`;
     default: return '';
   }

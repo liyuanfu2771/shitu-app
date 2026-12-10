@@ -366,5 +366,652 @@ const SVGS = {
       <g><rect x="478" y="60" width="52" height="40" rx="8" fill="#f59e0b"/><text x="504" y="85" fill="#fff" font-weight="bold">⑥技术</text></g>
     </g>
     <text x="270" y="140" text-anchor="middle" font-size="12" fill="#64748b">标题栏 → 视图表达 → 形体分析 → 尺寸标注 → 公差要求 → 技术要求</text>
+  </svg>`,
+
+  /* 螺纹标注分解 */
+  'thread-notation': `
+  <svg viewBox="0 0 660 330" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="660" height="330" fill="#fff"/>
+    <!-- 主标注 -->
+    <text x="48" y="78" font-size="30" font-weight="700" fill="#2563eb" font-family="Times New Roman,serif">M10</text>
+    <text x="116" y="78" font-size="26" fill="#475569">×</text>
+    <text x="140" y="78" font-size="30" font-weight="700" fill="#7c3aed" font-family="Times New Roman,serif">1.5</text>
+    <text x="188" y="78" font-size="26" fill="#475569">-</text>
+    <text x="210" y="78" font-size="30" font-weight="700" fill="#0f766e" font-family="Times New Roman,serif">6g</text>
+    <text x="256" y="78" font-size="26" fill="#475569">-</text>
+    <text x="278" y="78" font-size="30" font-weight="700" fill="#dc2626" font-family="Times New Roman,serif">LH</text>
+
+    <!-- 卡片 1 -->
+    <rect x="40" y="110" width="280" height="86" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="40" y="110" width="5" height="86" rx="2.5" fill="#2563eb"/>
+    <text x="58" y="134" font-size="12" font-weight="700" fill="#2563eb">① 螺纹种类 + 公称直径</text>
+    <text x="58" y="158" font-size="11" fill="#475569">M = 公制普通三角螺纹</text>
+    <text x="58" y="178" font-size="11" fill="#475569">10 = 名义直径 10mm</text>
+
+    <!-- 卡片 2 -->
+    <rect x="340" y="110" width="280" height="86" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="340" y="110" width="5" height="86" rx="2.5" fill="#7c3aed"/>
+    <text x="358" y="134" font-size="12" font-weight="700" fill="#7c3aed">② 螺距 1.5mm（细牙）</text>
+    <text x="358" y="158" font-size="11" fill="#475569">写螺距即为细牙螺纹</text>
+    <text x="358" y="178" font-size="11" fill="#475569">不写螺距则为粗牙</text>
+
+    <!-- 卡片 3 -->
+    <rect x="40" y="212" width="280" height="86" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="40" y="212" width="5" height="86" rx="2.5" fill="#0f766e"/>
+    <text x="58" y="236" font-size="12" font-weight="700" fill="#0f766e">③ 公差带代号 6g</text>
+    <text x="58" y="260" font-size="11" fill="#475569">小写 = 外螺纹（6g）</text>
+    <text x="58" y="280" font-size="11" fill="#475569">大写 = 内螺纹（6H）</text>
+
+    <!-- 卡片 4 -->
+    <rect x="340" y="212" width="280" height="86" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="340" y="212" width="5" height="86" rx="2.5" fill="#dc2626"/>
+    <text x="358" y="236" font-size="12" font-weight="700" fill="#dc2626">④ 旋向 LH（左旋）</text>
+    <text x="358" y="260" font-size="11" fill="#475569">不标注默认为右旋</text>
+    <text x="358" y="280" font-size="11" fill="#475569">LH = Left Hand</text>
+  </svg>`,
+
+  /* 孔标注图解 */
+  'hole-notation': `
+  <svg viewBox="0 0 660 270" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="660" height="270" fill="#fff"/>
+    <defs>
+      <pattern id="hatch2" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="1"/>
+      </pattern>
+    </defs>
+
+    <!-- ① 通孔 -->
+    <g>
+      <rect x="30" y="50" width="110" height="60" fill="url(#hatch2)" stroke="#1e293b" stroke-width="2"/>
+      <rect x="72" y="50" width="26" height="60" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="30" y1="50" x2="140" y2="50" stroke="#1e293b" stroke-width="2"/>
+      <line x1="30" y1="110" x2="140" y2="110" stroke="#1e293b" stroke-width="2"/>
+      <text x="85" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">⌀8</text>
+      <text x="85" y="155" text-anchor="middle" font-size="11" fill="#475569">通孔（贯穿）</text>
+      <text x="85" y="172" text-anchor="middle" font-size="10" fill="#94a3b8">不标深度即通孔</text>
+    </g>
+
+    <!-- ② 盲孔 -->
+    <g>
+      <rect x="180" y="50" width="110" height="60" fill="url(#hatch2)" stroke="#1e293b" stroke-width="2"/>
+      <path d="M222 50 V86 L235 98 L248 86 V50 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="180" y1="50" x2="290" y2="50" stroke="#1e293b" stroke-width="2"/>
+      <text x="235" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">⌀8 深12</text>
+      <text x="235" y="155" text-anchor="middle" font-size="11" fill="#475569">盲孔</text>
+      <text x="235" y="172" text-anchor="middle" font-size="10" fill="#94a3b8">深度不含钻尖</text>
+    </g>
+
+    <!-- ③ 柱形沉孔 -->
+    <g>
+      <rect x="330" y="50" width="110" height="60" fill="url(#hatch2)" stroke="#1e293b" stroke-width="2"/>
+      <path d="M352 50 H398 V72 H388 V50 H362 V72 H352 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <rect x="372" y="72" width="16" height="38" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <text x="385" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">⌴⌀14深6</text>
+      <text x="385" y="155" text-anchor="middle" font-size="11" fill="#475569">柱形沉孔</text>
+      <text x="385" y="172" text-anchor="middle" font-size="10" fill="#94a3b8">配内六角/沉头螺钉</text>
+    </g>
+
+    <!-- ④ 锥形沉孔 -->
+    <g>
+      <rect x="480" y="50" width="110" height="60" fill="url(#hatch2)" stroke="#1e293b" stroke-width="2"/>
+      <path d="M502 50 H568 L556 70 H514 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <rect x="542" y="70" width="16" height="40" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <text x="535" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">⌵⌀16 90°</text>
+      <text x="535" y="155" text-anchor="middle" font-size="11" fill="#475569">锥形沉孔</text>
+      <text x="535" y="172" text-anchor="middle" font-size="10" fill="#94a3b8">配沉头（埋头）螺钉</text>
+    </g>
+
+    <!-- 底部组合示例 -->
+    <rect x="30" y="198" width="600" height="52" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="46" y="220" font-size="11" fill="#1e40af" font-weight="700">组合标注实例</text>
+    <text x="46" y="240" font-size="14" fill="#1d4ed8" font-family="Times New Roman,serif" font-weight="700">4-⌀9 沉孔⌀15深6.5 EQS</text>
+    <text x="270" y="240" font-size="11" fill="#475569">＝ 4个⌀9通孔，每个带⌀15深6.5柱形沉孔，沿圆周均布</text>
+  </svg>`,
+
+  /* 工艺结构 */
+  'process-structures': `
+  <svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="660" height="300" fill="#fff"/>
+
+    <!-- 倒角 -->
+    <g>
+      <path d="M40 70 H160 L180 90 V110 H40 Z" fill="#e0e7ff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="160" y1="70" x2="180" y2="90" stroke="#dc2626" stroke-width="2"/>
+      <text x="190" y="76" font-size="12" fill="#dc2626" font-weight="700">C1</text>
+      <text x="110" y="140" text-anchor="middle" font-size="12" font-weight="700">倒角</text>
+      <text x="110" y="157" text-anchor="middle" font-size="10" fill="#64748b">去锐边、便于装配</text>
+    </g>
+
+    <!-- 退刀槽 -->
+    <g>
+      <path d="M250 70 H330 V88 H318 V92 H330 V110 H250 Z" fill="#e0e7ff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="318" y1="88" x2="330" y2="88" stroke="#dc2626" stroke-width="2"/>
+      <text x="336" y="92" font-size="11" fill="#dc2626" font-weight="700">2×1</text>
+      <text x="290" y="140" text-anchor="middle" font-size="12" font-weight="700">退刀槽</text>
+      <text x="290" y="157" text-anchor="middle" font-size="10" fill="#64748b">让刀具退出到位</text>
+    </g>
+
+    <!-- 圆角 -->
+    <g>
+      <path d="M420 110 V88 Q420 70 438 70 H540 V110 Z" fill="#e0e7ff" stroke="#1e293b" stroke-width="2"/>
+      <path d="M420 88 Q420 70 438 70" stroke="#dc2626" stroke-width="2" fill="none"/>
+      <text x="446" y="62" font-size="12" fill="#dc2626" font-weight="700">R5</text>
+      <text x="480" y="140" text-anchor="middle" font-size="12" font-weight="700">圆角</text>
+      <text x="480" y="157" text-anchor="middle" font-size="10" fill="#64748b">减应力集中</text>
+    </g>
+
+    <!-- 中心孔 -->
+    <g>
+      <path d="M60 200 H150" stroke="#1e293b" stroke-width="2"/>
+      <path d="M60 200 L84 200 L84 232 M60 236 L84 236 L84 200 M60 200 L60 236" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <path d="M150 200 L126 200 L126 232" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <path d="M126 200 L118 218 L134 218 Z" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="90" y="256" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="700">中心孔 B2.5/8</text>
+      <text x="105" y="285" text-anchor="middle" font-size="12" font-weight="700">中心孔</text>
+    </g>
+
+    <!-- 键槽 -->
+    <g>
+      <rect x="230" y="196" width="130" height="44" rx="4" fill="#e0e7ff" stroke="#1e293b" stroke-width="2"/>
+      <rect x="252" y="206" width="86" height="24" rx="12" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+      <line x1="252" y1="218" x2="338" y2="218" stroke="#94a3b8" stroke-dasharray="6 3"/>
+      <text x="295" y="256" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="700">键槽 8N9 深4</text>
+      <text x="295" y="285" text-anchor="middle" font-size="12" font-weight="700">键槽（俯视）</text>
+    </g>
+
+    <!-- 越程槽 -->
+    <g>
+      <path d="M420 200 H500 V208 H510 V212 H500 V240 H420" fill="#e0e7ff" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="505" cy="210" r="7" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="520" y="214" font-size="10" fill="#dc2626" font-weight="700">越程槽</text>
+      <text x="475" y="270" text-anchor="middle" font-size="12" font-weight="700">越程槽</text>
+      <text x="475" y="287" text-anchor="middle" font-size="10" fill="#64748b">磨削时砂轮越过</text>
+    </g>
+  </svg>`,
+
+  /* 均布孔节圆 */
+  'bolt-circle': `
+  <svg viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="440" height="360" fill="#fff"/>
+    <g transform="translate(220,180)">
+      <!-- 外圆 -->
+      <circle r="130" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+      <!-- 节圆（点划线） -->
+      <circle r="100" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="14 4 3 4"/>
+      <!-- 中心孔 -->
+      <circle r="52" fill="none" stroke="#1e293b" stroke-width="2"/>
+      <!-- 6个均布孔 -->
+      <g fill="#dbeafe" stroke="#2563eb" stroke-width="2">
+        <circle cx="0" cy="-100" r="12"/>
+        <circle cx="86.6" cy="-50" r="12"/>
+        <circle cx="86.6" cy="50" r="12"/>
+        <circle cx="0" cy="100" r="12"/>
+        <circle cx="-86.6" cy="50" r="12"/>
+        <circle cx="-86.6" cy="-50" r="12"/>
+      </g>
+      <!-- 中心线 -->
+      <line x1="-145" y1="0" x2="145" y2="0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="12 3 2 3"/>
+      <line x1="0" y1="-145" x2="0" y2="145" stroke="#94a3b8" stroke-width="1" stroke-dasharray="12 3 2 3"/>
+      <!-- 60° 角 -->
+      <path d="M0 -62 A62 62 0 0 1 53.7 -31" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="34" y="-46" font-size="12" fill="#dc2626" font-weight="700">60°</text>
+    </g>
+    <!-- 标注 -->
+    <text x="220" y="24" text-anchor="middle" font-size="13" fill="#b45309" font-weight="700">节圆 ⌀100</text>
+    <line x1="220" y1="30" x2="220" y2="72" stroke="#b45309" stroke-width="1"/>
+    <text x="220" y="336" text-anchor="middle" font-size="13" fill="#2563eb" font-weight="700">6-⌀11 EQS</text>
+    <text x="220" y="354" text-anchor="middle" font-size="11" fill="#64748b">6孔均布，相邻夹角 = 360°÷6 = 60°</text>
+  </svg>`,
+
+  /* ===== 完整零件图：台阶轴 ===== */
+  'shaft-drawing': `
+  <svg viewBox="0 0 800 660" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="800" height="660" fill="#fff"/>
+    <defs>
+      <marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <path d="M0,0 L10,4 L0,8 Z" fill="#1e293b"/>
+      </marker>
+      <marker id="arS" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#1e293b"/>
+      </marker>
+    </defs>
+
+    <!-- ===== 主视图轮廓 ===== -->
+    <path d="M110 164 H206 V152 H254 V170 H362 V176 H398 V224 H362 V230 H254 V248 H206 V236 H110 Z"
+          fill="#f1f5f9" stroke="#1e293b" stroke-width="2.6"/>
+    <!-- 中心线 -->
+    <line x1="92" y1="200" x2="418" y2="200" stroke="#dc2626" stroke-width="1" stroke-dasharray="16 4 3 4"/>
+
+    <!-- 键槽在主视图的虚线投影 -->
+    <g stroke="#1e293b" stroke-width="1.2" stroke-dasharray="7 4" fill="none">
+      <line x1="272" y1="170" x2="272" y2="180"/>
+      <line x1="344" y1="170" x2="344" y2="180"/>
+      <line x1="272" y1="180" x2="344" y2="180"/>
+    </g>
+
+    <!-- ===== 直径标注（上方） ===== -->
+    <g stroke="#1e293b" stroke-width="1" fill="none">
+      <line x1="110" y1="164" x2="110" y2="120"/>
+      <line x1="206" y1="164" x2="206" y2="120"/>
+      <line x1="110" y1="120" x2="206" y2="120" marker-start="url(#arS)" marker-end="url(#arS)"/>
+    </g>
+    <text x="158" y="112" text-anchor="middle" font-size="14" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">⌀30</text>
+
+    <g stroke="#1e293b" stroke-width="1" fill="none">
+      <line x1="206" y1="152" x2="206" y2="96"/>
+      <line x1="254" y1="152" x2="254" y2="96"/>
+      <line x1="206" y1="96" x2="254" y2="96" marker-start="url(#arS)" marker-end="url(#arS)"/>
+    </g>
+    <text x="230" y="88" text-anchor="middle" font-size="14" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">⌀40</text>
+
+    <g stroke="#1e293b" stroke-width="1" fill="none">
+      <line x1="254" y1="170" x2="254" y2="132"/>
+      <line x1="362" y1="170" x2="362" y2="132"/>
+      <line x1="254" y1="132" x2="362" y2="132" marker-start="url(#arS)" marker-end="url(#arS)"/>
+    </g>
+    <text x="308" y="124" text-anchor="middle" font-size="14" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">⌀25</text>
+
+    <g stroke="#1e293b" stroke-width="1" fill="none">
+      <line x1="362" y1="176" x2="362" y2="148"/>
+      <line x1="398" y1="176" x2="398" y2="148"/>
+      <line x1="362" y1="148" x2="398" y2="148" marker-start="url(#arS)" marker-end="url(#arS)"/>
+    </g>
+    <text x="380" y="140" text-anchor="middle" font-size="12" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">⌀20</text>
+
+    <!-- ===== 长度标注（下方） ===== -->
+    <g stroke="#1e293b" stroke-width="0.9" fill="none">
+      <line x1="110" y1="236" x2="110" y2="276"/>
+      <line x1="206" y1="236" x2="206" y2="276"/>
+      <line x1="254" y1="248" x2="254" y2="276"/>
+      <line x1="362" y1="230" x2="362" y2="276"/>
+      <line x1="398" y1="224" x2="398" y2="276"/>
+      <line x1="110" y1="268" x2="206" y2="268" marker-start="url(#arS)" marker-end="url(#arS)"/>
+      <line x1="206" y1="268" x2="254" y2="268" marker-start="url(#arS)" marker-end="url(#arS)"/>
+      <line x1="254" y1="268" x2="362" y2="268" marker-start="url(#arS)" marker-end="url(#arS)"/>
+      <line x1="362" y1="268" x2="398" y2="268" marker-start="url(#arS)" marker-end="url(#arS)"/>
+    </g>
+    <text x="158" y="262" text-anchor="middle" font-size="12" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">40</text>
+    <text x="230" y="262" text-anchor="middle" font-size="12" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">20</text>
+    <text x="308" y="262" text-anchor="middle" font-size="12" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">45</text>
+    <text x="380" y="262" text-anchor="middle" font-size="11" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">15</text>
+
+    <!-- 总长 -->
+    <g stroke="#0f766e" stroke-width="0.9" fill="none">
+      <line x1="110" y1="292" x2="110" y2="304"/>
+      <line x1="398" y1="292" x2="398" y2="304"/>
+      <line x1="110" y1="300" x2="398" y2="300" marker-start="url(#arS)" marker-end="url(#arS)"/>
+    </g>
+    <text x="254" y="322" text-anchor="middle" font-size="13" fill="#0f766e" font-family="Times New Roman,serif" font-weight="700">120</text>
+
+    <!-- ===== 键槽俯视图 ===== -->
+    <rect x="110" y="352" width="288" height="96" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.4"/>
+    <rect x="272" y="390" width="72" height="20" rx="10" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="96" y1="400" x2="412" y2="400" stroke="#dc2626" stroke-width="1" stroke-dasharray="16 4 3 4"/>
+    <!-- 键槽尺寸 -->
+    <g stroke="#1e293b" stroke-width="0.9" fill="none">
+      <line x1="272" y1="392" x2="272" y2="372"/>
+      <line x1="344" y1="392" x2="344" y2="372"/>
+      <line x1="272" y1="378" x2="344" y2="378" marker-start="url(#arS)" marker-end="url(#arS)"/>
+    </g>
+    <text x="308" y="370" text-anchor="middle" font-size="11" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">30</text>
+    <text x="308" y="464" text-anchor="middle" font-size="10.5" fill="#dc2626" font-weight="700">键槽 8N9 深4</text>
+    <text x="254" y="486" text-anchor="middle" font-size="10" fill="#94a3b8">俯视图（显示键槽形状）</text>
+
+    <!-- ===== 形位公差框格 ===== -->
+    <!-- 径向圆跳动 -->
+    <g>
+      <rect x="452" y="60" width="26" height="24" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="478" y="60" width="52" height="24" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="530" y="60" width="26" height="24" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="465" y="78" text-anchor="middle" font-size="15" fill="#dc2626" font-weight="700">↗</text>
+      <text x="504" y="77" text-anchor="middle" font-size="12" fill="#1e293b">0.02</text>
+      <text x="543" y="77" text-anchor="middle" font-size="13" fill="#2563eb" font-weight="700">A</text>
+      <path d="M452 72 H420 V120 H240 V148" fill="none" stroke="#1e293b" stroke-width="1"/>
+      <polygon points="240,152 234,140 246,140" fill="#1e293b"/>
+    </g>
+    <!-- 同轴度 -->
+    <g>
+      <rect x="452" y="104" width="26" height="24" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="478" y="104" width="52" height="24" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="530" y="104" width="26" height="24" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="465" y="122" text-anchor="middle" font-size="14" fill="#dc2626" font-weight="700">◎</text>
+      <text x="504" y="121" text-anchor="middle" font-size="12" fill="#1e293b">⌀0.02</text>
+      <text x="543" y="121" text-anchor="middle" font-size="13" fill="#2563eb" font-weight="700">A</text>
+      <path d="M452 116 H436 V162 H330 V166" fill="none" stroke="#1e293b" stroke-width="1"/>
+      <polygon points="330,170 324,158 336,158" fill="#1e293b"/>
+    </g>
+
+    <!-- 基准 A -->
+    <g>
+      <rect x="128" y="128" width="20" height="18" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="138" y="142" text-anchor="middle" font-size="12" fill="#2563eb" font-weight="700">A</text>
+      <line x1="138" y1="146" x2="138" y2="120" stroke="#1e293b" stroke-width="1"/>
+      <polygon points="138,120 133,130 143,130" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </g>
+
+    <!-- 粗糙度（尖端指向表面，符号位于轮廓外侧） -->
+    <g>
+      <path d="M293 156 l7 14 l7 -14" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+      <line x1="300" y1="156" x2="318" y2="156" stroke="#1e293b" stroke-width="1.3"/>
+      <text x="309" y="152" text-anchor="middle" font-size="10" fill="#1e293b">1.6</text>
+      <path d="M372 162 l7 14 l7 -14" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="379" y1="162" x2="396" y2="162" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="388" y="158" text-anchor="middle" font-size="9" fill="#1e293b">3.2</text>
+      <path d="M170 150 l7 14 l7 -14" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="177" y1="150" x2="195" y2="150" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="186" y="146" text-anchor="middle" font-size="9" fill="#1e293b">1.6</text>
+    </g>
+
+    <!-- ===== 技术要求 ===== -->
+    <text x="40" y="530" font-size="11" font-weight="700" fill="#1e293b">技术要求</text>
+    <text x="40" y="548" font-size="9.5" fill="#475569">1. 调质处理 HB220~250；</text>
+    <text x="40" y="563" font-size="9.5" fill="#475569">2. 未注倒角 C1；</text>
+    <text x="40" y="578" font-size="9.5" fill="#475569">3. 未注公差按 GB/T 1804-m；</text>
+    <text x="40" y="593" font-size="9.5" fill="#475569">4. 去除毛刺、锐边倒钝。</text>
+
+    <!-- ===== 标题栏 ===== -->
+    <g stroke="#1e293b" stroke-width="1.1" fill="none">
+      <rect x="440" y="500" width="336" height="120"/>
+      <line x1="440" y1="530" x2="776" y2="530"/>
+      <line x1="440" y1="560" x2="776" y2="560"/>
+      <line x1="440" y1="590" x2="776" y2="590"/>
+      <line x1="640" y1="500" x2="640" y2="620"/>
+      <line x1="716" y1="500" x2="716" y2="620"/>
+    </g>
+    <text x="450" y="521" font-size="13" font-weight="700" fill="#1e293b">传动轴</text>
+    <text x="450" y="551" font-size="10" fill="#475569">图号 SC-2024-001</text>
+    <text x="450" y="581" font-size="10" fill="#475569">材料 45钢</text>
+    <text x="450" y="611" font-size="10" fill="#475569">热处理 调质 HB220~250</text>
+    <text x="650" y="521" font-size="10" fill="#475569">比例 1:1</text>
+    <text x="650" y="551" font-size="10" fill="#475569">数量 1件</text>
+    <text x="650" y="581" font-size="10" fill="#475569">单位 mm</text>
+    <text x="650" y="611" font-size="10" fill="#475569">版本 A</text>
+    <text x="724" y="521" font-size="9" fill="#475569">设计</text>
+    <text x="724" y="551" font-size="9" fill="#475569">审核</text>
+    <text x="724" y="581" font-size="9" fill="#475569">日期</text>
+    <text x="724" y="611" font-size="9" fill="#475569">页次</text>
+  </svg>`,
+
+  /* ===== 完整零件图：法兰盘 ===== */
+  'flange-drawing': `
+  <svg viewBox="0 0 800 640" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="800" height="640" fill="#fff"/>
+    <defs>
+      <pattern id="hatch3" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="9" stroke="#94a3b8" stroke-width="1"/>
+      </pattern>
+      <marker id="arF" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <path d="M0,0 L10,4 L0,8 Z" fill="#1e293b"/>
+      </marker>
+      <marker id="arFS" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#1e293b"/>
+      </marker>
+    </defs>
+
+    <!-- ===== 主视图（正面）===== -->
+    <g transform="translate(230,210)">
+      <circle r="102" fill="#f8fafc" stroke="#1e293b" stroke-width="2.6"/>
+      <circle r="76" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+      <circle r="51" fill="#fff" stroke="#1e293b" stroke-width="2.6"/>
+      <circle r="85" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="12 4 3 4"/>
+      <!-- 6个均布孔 -->
+      <g fill="#fff" stroke="#1e293b" stroke-width="1.8">
+        <circle cx="0" cy="-85" r="9"/>
+        <circle cx="73.6" cy="-42.5" r="9"/>
+        <circle cx="73.6" cy="42.5" r="9"/>
+        <circle cx="0" cy="85" r="9"/>
+        <circle cx="-73.6" cy="42.5" r="9"/>
+        <circle cx="-73.6" cy="-42.5" r="9"/>
+      </g>
+      <line x1="-118" y1="0" x2="118" y2="0" stroke="#dc2626" stroke-width="1" stroke-dasharray="14 4 3 4"/>
+      <line x1="0" y1="-118" x2="0" y2="118" stroke="#dc2626" stroke-width="1" stroke-dasharray="14 4 3 4"/>
+    </g>
+
+    <!-- 主视图标注 -->
+    <g stroke="#1e293b" stroke-width="0.9" fill="none">
+      <line x1="128" y1="108" x2="128" y2="86"/>
+      <line x1="332" y1="108" x2="332" y2="86"/>
+      <line x1="128" y1="92" x2="332" y2="92" marker-start="url(#arFS)" marker-end="url(#arFS)"/>
+    </g>
+    <text x="230" y="84" text-anchor="middle" font-size="14" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">⌀120</text>
+
+    <text x="230" y="330" text-anchor="middle" font-size="12" fill="#b45309" font-family="Times New Roman,serif" font-weight="700">节圆 ⌀100</text>
+    <text x="230" y="348" text-anchor="middle" font-size="11" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">⌀90 密封面</text>
+    <text x="230" y="366" text-anchor="middle" font-size="13" fill="#2563eb" font-family="Times New Roman,serif" font-weight="700">⌀60H8</text>
+    <text x="230" y="384" text-anchor="middle" font-size="11" fill="#64748b">主视图（正面）</text>
+
+    <!-- 均布孔引线 -->
+    <line x1="304" y1="168" x2="352" y2="140" stroke="#1e293b" stroke-width="0.9"/>
+    <polygon points="304,168 314,164 314,172" fill="#1e293b"/>
+    <text x="356" y="138" font-size="11" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">6-⌀11 EQS</text>
+    <text x="356" y="153" font-size="9" fill="#64748b">6孔均布</text>
+
+    <!-- ===== 剖视图 ===== -->
+    <g transform="translate(500,0)">
+      <!-- 实体（上下两块） -->
+      <rect x="20" y="108" width="26" height="46" fill="url(#hatch3)" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="20" y="266" width="26" height="46" fill="url(#hatch3)" stroke="#1e293b" stroke-width="2.2"/>
+      <!-- 密封面凸台 -->
+      <rect x="14" y="134" width="6" height="152" fill="url(#hatch3)" stroke="#1e293b" stroke-width="1.6"/>
+      <!-- 螺栓孔（剖到的两个孔，位于节圆⌀100上） -->
+      <rect x="20" y="116" width="26" height="18" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="20" y="286" width="26" height="18" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <!-- 中心线 -->
+      <line x1="6" y1="210" x2="56" y2="210" stroke="#dc2626" stroke-width="1" stroke-dasharray="12 4 3 4"/>
+      <!-- 厚度标注 -->
+      <g stroke="#1e293b" stroke-width="0.9" fill="none">
+        <line x1="14" y1="106" x2="14" y2="88"/>
+        <line x1="46" y1="106" x2="46" y2="88"/>
+        <line x1="14" y1="94" x2="46" y2="94" marker-start="url(#arFS)" marker-end="url(#arFS)"/>
+      </g>
+      <text x="30" y="84" text-anchor="middle" font-size="11" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">t=12</text>
+    </g>
+    <text x="530" y="384" text-anchor="middle" font-size="11" fill="#64748b">A—A 剖视</text>
+
+    <!-- 剖视图尺寸 -->
+    <text x="580" y="212" font-size="11" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">⌀60（通孔）</text>
+    <text x="580" y="230" font-size="9" fill="#64748b">与轴/管配合</text>
+
+    <!-- 端面圆跳动框格 -->
+    <g>
+      <rect x="596" y="120" width="26" height="24" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="622" y="120" width="52" height="24" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <rect x="674" y="120" width="26" height="24" fill="#fff" stroke="#1e293b" stroke-width="1.4"/>
+      <text x="609" y="138" text-anchor="middle" font-size="15" fill="#dc2626" font-weight="700">↗</text>
+      <text x="648" y="137" text-anchor="middle" font-size="11" fill="#1e293b">0.05</text>
+      <text x="687" y="137" text-anchor="middle" font-size="13" fill="#2563eb" font-weight="700">A</text>
+      <path d="M596 132 H530" fill="none" stroke="#1e293b" stroke-width="1"/>
+      <polygon points="522,132 532,128 532,136" fill="#1e293b"/>
+    </g>
+
+    <!-- 基准 A -->
+    <g>
+      <rect x="556" y="240" width="20" height="18" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="566" y="254" text-anchor="middle" font-size="12" fill="#2563eb" font-weight="700">A</text>
+      <line x1="556" y1="249" x2="540" y2="249" stroke="#1e293b" stroke-width="1"/>
+      <polygon points="540,249 548,244 548,254" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </g>
+
+    <!-- 粗糙度 -->
+    <g>
+      <path d="M498 130 l5 -15 l5 15" fill="none" stroke="#1e293b" stroke-width="1.3"/>
+      <line x1="503" y1="115" x2="521" y2="115" stroke="#1e293b" stroke-width="1.3"/>
+      <text x="512" y="111" text-anchor="middle" font-size="9" fill="#1e293b">1.6</text>
+    </g>
+
+    <!-- 技术要求 -->
+    <text x="40" y="440" font-size="11" font-weight="700" fill="#1e293b">技术要求</text>
+    <text x="40" y="458" font-size="9.5" fill="#475569">1. 未注倒角 C1，锐边倒钝；</text>
+    <text x="40" y="473" font-size="9.5" fill="#475569">2. 密封面 Ra1.6，不得有划伤；</text>
+    <text x="40" y="488" font-size="9.5" fill="#475569">3. 螺栓孔位置度 ⌀0.3；</text>
+    <text x="40" y="503" font-size="9.5" fill="#475569">4. 未注公差按 GB/T 1804-m。</text>
+
+    <!-- 标题栏 -->
+    <g stroke="#1e293b" stroke-width="1.1" fill="none">
+      <rect x="440" y="490" width="336" height="120"/>
+      <line x1="440" y1="520" x2="776" y2="520"/>
+      <line x1="440" y1="550" x2="776" y2="550"/>
+      <line x1="440" y1="580" x2="776" y2="580"/>
+      <line x1="640" y1="490" x2="640" y2="610"/>
+      <line x1="716" y1="490" x2="716" y2="610"/>
+    </g>
+    <text x="450" y="511" font-size="13" font-weight="700" fill="#1e293b">法兰盘</text>
+    <text x="450" y="541" font-size="10" fill="#475569">图号 FL-2024-007</text>
+    <text x="450" y="571" font-size="10" fill="#475569">材料 45钢</text>
+    <text x="450" y="601" font-size="10" fill="#475569">表面处理 发黑</text>
+    <text x="650" y="511" font-size="10" fill="#475569">比例 1:1</text>
+    <text x="650" y="541" font-size="10" fill="#475569">数量 2件</text>
+    <text x="650" y="571" font-size="10" fill="#475569">单位 mm</text>
+    <text x="650" y="601" font-size="10" fill="#475569">版本 A</text>
+    <text x="724" y="511" font-size="9" fill="#475569">设计</text>
+    <text x="724" y="541" font-size="9" fill="#475569">审核</text>
+    <text x="724" y="571" font-size="9" fill="#475569">日期</text>
+    <text x="724" y="601" font-size="9" fill="#475569">页次</text>
+  </svg>`,
+
+  /* ===== 完整零件图：支架板 ===== */
+  'plate-drawing': `
+  <svg viewBox="0 0 800 660" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+    <rect width="800" height="660" fill="#fff"/>
+    <defs>
+      <marker id="arP" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+        <path d="M0,0 L10,4 L0,8 Z" fill="#1e293b"/>
+      </marker>
+      <marker id="arPS" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#1e293b"/>
+      </marker>
+    </defs>
+
+    <!-- 板轮廓 -->
+    <rect x="140" y="180" width="416" height="260" rx="13" fill="#f8fafc" stroke="#1e293b" stroke-width="2.6"/>
+    <line x1="126" y1="310" x2="570" y2="310" stroke="#dc2626" stroke-width="1" stroke-dasharray="14 4 3 4"/>
+
+    <!-- 4个角孔 ⌀9 -->
+    <g fill="#fff" stroke="#1e293b" stroke-width="1.8">
+      <circle cx="192" cy="388" r="12"/>
+      <circle cx="504" cy="388" r="12"/>
+      <circle cx="192" cy="232" r="12"/>
+      <circle cx="504" cy="232" r="12"/>
+    </g>
+    <!-- 2个沉孔 ⌀11 / ⌀18 -->
+    <g>
+      <circle cx="296" cy="258" r="23" fill="#e0e7ff" stroke="#2563eb" stroke-width="1.4"/>
+      <circle cx="296" cy="258" r="14" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="400" cy="258" r="23" fill="#e0e7ff" stroke="#2563eb" stroke-width="1.4"/>
+      <circle cx="400" cy="258" r="14" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+    </g>
+    <!-- 腰形槽 -->
+    <rect x="309" y="299.5" width="78" height="21" rx="10.5" fill="#fff" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="309" y1="310" x2="387" y2="310" stroke="#94a3b8" stroke-dasharray="6 3"/>
+
+    <!-- 总长 160 -->
+    <g stroke="#1e293b" stroke-width="0.9" fill="none">
+      <line x1="140" y1="180" x2="140" y2="148"/>
+      <line x1="556" y1="180" x2="556" y2="148"/>
+      <line x1="140" y1="156" x2="556" y2="156" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+    </g>
+    <text x="348" y="148" text-anchor="middle" font-size="14" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">160</text>
+
+    <!-- 总宽 100 -->
+    <g stroke="#1e293b" stroke-width="0.9" fill="none">
+      <line x1="140" y1="180" x2="108" y2="180"/>
+      <line x1="140" y1="440" x2="108" y2="440"/>
+      <line x1="116" y1="180" x2="116" y2="440" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+    </g>
+    <text x="96" y="316" text-anchor="middle" font-size="14" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700" transform="rotate(-90 96 316)">100</text>
+
+    <!-- X 方向尺寸链 -->
+    <g stroke="#1e293b" stroke-width="0.8" fill="none">
+      <line x1="140" y1="440" x2="140" y2="474"/>
+      <line x1="192" y1="400" x2="192" y2="474"/>
+      <line x1="296" y1="400" x2="296" y2="474"/>
+      <line x1="400" y1="400" x2="400" y2="474"/>
+      <line x1="504" y1="400" x2="504" y2="474"/>
+      <line x1="556" y1="440" x2="556" y2="474"/>
+      <line x1="140" y1="466" x2="192" y2="466" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+      <line x1="192" y1="466" x2="296" y2="466" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+      <line x1="296" y1="466" x2="400" y2="466" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+      <line x1="400" y1="466" x2="504" y2="466" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+      <line x1="504" y1="466" x2="556" y2="466" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+    </g>
+    <text x="166" y="460" text-anchor="middle" font-size="10.5" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">20</text>
+    <text x="244" y="460" text-anchor="middle" font-size="10.5" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">40</text>
+    <text x="348" y="460" text-anchor="middle" font-size="10.5" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">40</text>
+    <text x="452" y="460" text-anchor="middle" font-size="10.5" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">40</text>
+    <text x="530" y="460" text-anchor="middle" font-size="10.5" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">20</text>
+
+    <!-- Y 方向尺寸链 -->
+    <g stroke="#1e293b" stroke-width="0.8" fill="none">
+      <line x1="556" y1="440" x2="596" y2="440"/>
+      <line x1="504" y1="388" x2="596" y2="388"/>
+      <line x1="387" y1="310" x2="596" y2="310"/>
+      <line x1="400" y1="258" x2="596" y2="258"/>
+      <line x1="504" y1="232" x2="596" y2="232"/>
+      <line x1="588" y1="440" x2="588" y2="388" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+      <line x1="588" y1="388" x2="588" y2="310" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+      <line x1="588" y1="310" x2="588" y2="258" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+      <line x1="588" y1="258" x2="588" y2="232" marker-start="url(#arPS)" marker-end="url(#arPS)"/>
+    </g>
+    <text x="600" y="418" font-size="10" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">20</text>
+    <text x="600" y="353" font-size="10" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">30</text>
+    <text x="600" y="288" font-size="10" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">20</text>
+    <text x="600" y="249" font-size="10" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">10</text>
+
+    <!-- 孔标注 -->
+    <line x1="192" y1="232" x2="180" y2="190" stroke="#1e293b" stroke-width="0.9"/>
+    <text x="150" y="172" font-size="10.5" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">4-⌀9 通</text>
+
+    <line x1="296" y1="258" x2="318" y2="208" stroke="#1e293b" stroke-width="0.9"/>
+    <text x="232" y="202" font-size="10" fill="#2563eb" font-family="Times New Roman,serif" font-weight="700">2-⌀11 沉孔⌀18深6</text>
+
+    <line x1="387" y1="310" x2="438" y2="292" stroke="#1e293b" stroke-width="0.9"/>
+    <rect x="440" y="280" width="92" height="14" fill="#f8fafc" opacity="0.9"/>
+    <text x="442" y="291" font-size="10" fill="#1e293b" font-family="Times New Roman,serif" font-weight="700">腰形槽 30×8</text>
+
+    <!-- 基准符号 B（左边） -->
+    <g>
+      <rect x="86" y="448" width="20" height="18" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="96" y="462" text-anchor="middle" font-size="12" fill="#2563eb" font-weight="700">B</text>
+      <line x1="106" y1="457" x2="130" y2="457" stroke="#1e293b" stroke-width="1"/>
+      <polygon points="136,457 126,452 126,462" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </g>
+    <!-- 基准符号 C（下边） -->
+    <g>
+      <rect x="318" y="486" width="20" height="18" fill="#fff" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="328" y="500" text-anchor="middle" font-size="12" fill="#2563eb" font-weight="700">C</text>
+      <line x1="328" y1="486" x2="328" y2="450" stroke="#1e293b" stroke-width="1"/>
+      <polygon points="328,440 323,452 333,452" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </g>
+
+    <text x="330" y="524" text-anchor="middle" font-size="10" fill="#64748b">俯视图（板厚 t=10，四角 R5，四周 C1）</text>
+
+    <!-- 技术要求 -->
+    <text x="40" y="560" font-size="11" font-weight="700" fill="#1e293b">技术要求</text>
+    <text x="40" y="578" font-size="9.5" fill="#475569">1. 板厚 t=10，材料 Q235；</text>
+    <text x="40" y="593" font-size="9.5" fill="#475569">2. 四角圆角 R5，四周倒角 C1；</text>
+    <text x="40" y="608" font-size="9.5" fill="#475569">3. 沉孔配 M8 内六角螺钉；</text>
+    <text x="40" y="623" font-size="9.5" fill="#475569">4. 未注公差按 GB/T 1804-m。</text>
+
+    <!-- 标题栏 -->
+    <g stroke="#1e293b" stroke-width="1.1" fill="none">
+      <rect x="440" y="500" width="336" height="120"/>
+      <line x1="440" y1="530" x2="776" y2="530"/>
+      <line x1="440" y1="560" x2="776" y2="560"/>
+      <line x1="440" y1="590" x2="776" y2="590"/>
+      <line x1="640" y1="500" x2="640" y2="620"/>
+      <line x1="716" y1="500" x2="716" y2="620"/>
+    </g>
+    <text x="450" y="521" font-size="13" font-weight="700" fill="#1e293b">支架板</text>
+    <text x="450" y="551" font-size="10" fill="#475569">图号 PL-2024-012</text>
+    <text x="450" y="581" font-size="10" fill="#475569">材料 Q235</text>
+    <text x="450" y="611" font-size="10" fill="#475569">表面处理 镀锌</text>
+    <text x="650" y="521" font-size="10" fill="#475569">比例 1:1</text>
+    <text x="650" y="551" font-size="10" fill="#475569">数量 4件</text>
+    <text x="650" y="581" font-size="10" fill="#475569">单位 mm</text>
+    <text x="650" y="611" font-size="10" fill="#475569">版本 A</text>
+    <text x="724" y="521" font-size="9" fill="#475569">设计</text>
+    <text x="724" y="551" font-size="9" fill="#475569">审核</text>
+    <text x="724" y="581" font-size="9" fill="#475569">日期</text>
+    <text x="724" y="611" font-size="9" fill="#475569">页次</text>
   </svg>`
 };
