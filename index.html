@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="识图宝典">
+  <meta name="description" content="面向零基础新人与质检员的机械零件图纸识图教学：尺寸种类、公差配合、形位公差、二次元影像测量方法。">
+  <title>图纸识图宝典</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 顶部栏 -->
+  <header class="appbar">
+    <div class="row">
+      <button class="back-btn" id="backBtn" style="display:none" onclick="history.back()">‹ 返回</button>
+      <div class="logo-mark" id="barLogo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <path d="M7 15h4V9h6v6"/>
+          <path d="M7 15h10"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="barTitle">图纸识图宝典</h1>
+        <div class="sub" id="barSub">从零看懂制造业零件图纸</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 页面容器 -->
+  <main>
+    <!-- 首页 -->
+    <section class="page active" id="page-home">
+      <div class="install-tip" id="installTip">
+        <h4>📲 安装到手机主屏幕</h4>
+        <p>像原生 App 一样全屏使用，支持离线学习，无需流量。</p>
+        <button id="installBtn">立即安装</button>
+      </div>
+      <div class="hero">
+        <h2>看懂零件图纸，从零开始 🎯</h2>
+        <p>尺寸种类 · 公差配合 · 形位公差 · 二次元影像测量，一套学完质检员必备识图技能。</p>
+        <div class="hero-stat">
+          <div><b id="statLessons">0</b>已学课程</div>
+          <div><b id="statQuizzes">0</b>完成测验</div>
+          <div><b id="statAvg">0</b>平均成绩</div>
+        </div>
+      </div>
+      <div class="sec-title">课程模块</div>
+      <div id="homeModules"></div>
+      <div class="card" style="background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #dbeafe">
+        <div style="font-size:.9rem;font-weight:700;color:#1e40af">💡 为什么学这个？</div>
+        <p style="font-size:.84rem;color:#475569;margin-top:6px">图纸是质检员的"判卷标准"。本 App 用图示 + 测验的方式，帮你真正读懂图纸上的每一个符号和数字。</p>
+      </div>
+    </section>
+
+    <!-- 课程页 -->
+    <section class="page" id="page-course">
+      <div class="search-box">
+        <span class="ic">🔍</span>
+        <input type="search" id="searchInput" placeholder="搜索知识点，如：公差、二次元、卡尺" oninput="renderCourse()">
+      </div>
+      <div id="courseList"></div>
+    </section>
+
+    <!-- 测验中心页 -->
+    <section class="page" id="page-quizhub">
+      <div id="quizhubList"></div>
+    </section>
+
+    <!-- 章节列表页 -->
+    <section class="page" id="page-chapters">
+      <div class="card" id="chapterModuleInfo"></div>
+      <div class="sec-title">课程目录</div>
+      <div id="chapterList"></div>
+      <div class="quiz-cta" id="chapterQuizCta">
+        <div class="ic">📝</div>
+        <div><h4>章节测验</h4><p id="chapterQuizDesc">学完后来测一测掌握程度</p></div>
+        <div class="go">›</div>
+      </div>
+    </section>
+
+    <!-- 文章页 -->
+    <section class="page" id="page-article">
+      <article class="article" id="articleBody"></article>
+      <div style="height:12px"></div>
+      <button class="btn btn-primary" id="nextLessonBtn" onclick="goNextLesson()">下一课 →</button>
+    </section>
+
+    <!-- 测验页 -->
+    <section class="page" id="page-quiz">
+      <div class="quiz-head">
+        <div class="q-counter" id="qCounter">第 1 / 6 题</div>
+        <div class="q-counter" id="qModuleName"></div>
+      </div>
+      <div class="progress-track" style="margin-bottom:14px"><div class="progress-fill" id="qProgress" style="width:0%"></div></div>
+      <div class="q-card" id="qCard"></div>
+    </section>
+
+    <!-- 结果页 -->
+    <section class="page" id="page-result">
+      <div class="card result-card" id="resultCard"></div>
+      <div id="wrongList"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="location.hash='#home'">返回首页</button>
+        <button class="btn btn-primary" id="retryBtn">再测一次</button>
+      </div>
+    </section>
+
+    <!-- 我的页 -->
+    <section class="page" id="page-me">
+      <div class="me-head">
+        <div class="avatar">📖</div>
+        <h2>我的学习</h2>
+        <p>坚持学习，识图能力一点点积累</p>
+      </div>
+      <div class="stat-grid" id="meStats"></div>
+      <div class="sec-title">各模块进度</div>
+      <div id="meModules"></div>
+      <div class="sec-title">错题回顾</div>
+      <div id="meWrongs"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="exportBtn" style="font-size:.85rem">导出学习记录</button>
+        <button class="btn btn-ghost" id="resetBtn" style="font-size:.85rem;color:#dc2626">清空记录</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar">
+    <div class="tab active" data-tab="home" onclick="go('#home')"><span class="ic">🏠</span><span>首页</span></div>
+    <div class="tab" data-tab="course" onclick="go('#course')"><span class="ic">📚</span><span>课程</span></div>
+    <div class="tab" data-tab="quiz" onclick="go('#quizhub')"><span class="ic">📝</span><span>测验</span></div>
+    <div class="tab" data-tab="me" onclick="go('#me')"><span class="ic">👤</span><span>我的</span></div>
+  </nav>
+
+  <script src="js/svgs.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
