@@ -1,5 +1,5 @@
 /* 图纸识图宝典 Service Worker —— 离线缓存 */
-const CACHE = 'shitu-app-v4';
+const CACHE = 'shitu-app-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -7,9 +7,13 @@ const ASSETS = [
   './css/style.css',
   './js/app.js',
   './js/data.js',
+  './js/data-extra.js',
   './js/svgs.js',
+  './js/svgs-extra.js',
   './js/quiz.js',
+  './js/quiz-extra.js',
   './js/knowledge.js',
+  './js/knowledge-extra.js',
   './js/recognize.js',
   './icons/icon-192.png',
   './icons/icon-512.png'

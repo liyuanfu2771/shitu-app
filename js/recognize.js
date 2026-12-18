@@ -155,8 +155,15 @@ const RECOGNIZER = (() => {
         else if (['tol_unequal','tol_limit','sym_chamfer'].includes(k.id)) { score = 58; }
         else if (k.cat === 'tolerance') { score = 45; }
         else score = 15;
-      } else { // text
-        if (k.cat === 'tolerance') { score = 68; reason = '尺寸公差写法'; }
+      } else { // text —— 文本/符号类：按类别区分，兼顾新增国标符号
+        if (k.cat === 'tolerance' || k.cat === 'fit') { score = 68; reason = '尺寸公差/配合写法'; }
+        else if (k.cat === 'thread') { score = 62; reason = '螺纹与结构标注'; }
+        else if (k.cat === 'gdt') { score = 58; reason = '形位公差符号'; }
+        else if (k.cat === 'surface') { score = 55; reason = '表面结构符号'; }
+        else if (k.cat === 'sym') { score = 52; reason = '尺寸符号'; }
+        else if (k.cat === 'weld') { score = 50; reason = '焊接符号'; }
+        else if (k.cat === 'industry') { score = 46; reason = '行业写法'; }
+        else if (k.cat === 'drawing') { score = 44; reason = '图纸要素'; }
         else score = 18;
       }
       return { kb:k, score, reason };
