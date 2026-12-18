@@ -29,9 +29,9 @@ python3 -m http.server 8080
 
 不想用网页版？可直接下载已签名的安卓安装包，装完完全离线使用：
 
-- **下载直链**（手机浏览器打开即可下载）：<https://github.com/liyuanfu2771/shitu-app/releases/download/v1.1/shitu-app-v1.1.apk>
-- **Release 页面**：<https://github.com/liyuanfu2771/shitu-app/releases/tag/v1.1>
-- 版本 v1.1 · 包名 `com.shitu.baodian` · Android 6.0+ · 4.6 MB
+- **下载直链**（手机浏览器打开即可下载）：<https://github.com/liyuanfu2771/shitu-app/releases/download/v1.2/shitu-app-v1.2.apk>
+- **Release 页面**：<https://github.com/liyuanfu2771/shitu-app/releases/tag/v1.2>
+- 版本 v1.2 · 包名 `com.shitu.baodian` · Android 6.0+ · 4.6 MB
 
 安装：下载后点击 APK → 允许「未知来源」安装 → 完成。若提示「应用未安装」，先卸载旧版再装。
 
